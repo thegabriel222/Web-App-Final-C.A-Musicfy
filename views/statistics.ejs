@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Musicfy Statistics</title>
+        <link rel="stylesheet" href="/js/css/style.css">
+    </head>
+    <body>
+        <!--@reference: Los Muertos Crew
+        Royalty free image from pexels
+        https://www.pexels.com/photo/a-woman-inside-an-audio-room-7586265/
+        this image does not belong to me-->
+        <img src="/images/banner.jpg" alt="studio" class="banner">
+        <h1>Songs by genre</h1>
+        <p id="chartMessage"></p>
+
+        <div>
+            <canvas id="genreChart"></canvas>
+        </div>
+
+        <a href="/" class="back">Back to songs</a>
+
+        <script src="/vendor/chart.js/chart.umd.min.js"></script>
+        <script src="/js/statistics.js"></script>
+    </body>
+</html>

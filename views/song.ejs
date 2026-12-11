@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title><%= song.title %> - Musicfy</title>
+        <link rel="stylesheet" href="/js/css/style.css">
+    </head>
+    <body>
+        <!--@reference: Los Muertos Crew
+        Royalty free image from pexels
+        https://www.pexels.com/photo/a-woman-inside-an-audio-room-7586265/
+        this image does not belong to me-->
+        <img src="/images/banner.jpg" alt="studio" class="banner">
+
+
+        <!--*@reference Eugene McLaughlin
+            *Week 12 CRUD lecture, slide 17
+            *
+            *blogs.ejs example is adapted in my code (single-record view)
+            -->
+        <h1><%= song.title %></h1>
+        <p>Artist: <%= song.artist %></p>
+        <p>Album: <%= song.album %></p>
+        <p>Genre: <%= song.genre %></p>
+        <p>Year: <%= song.year %></p>
+        <p>Favorite: <%= song.favorite ? "Yes" : "No" %></p>
+
+        <h2>Edit song</h2>
+        <form action="/songs/<%= song._id %>" method="POST">
+            <label for="title">Title:</label>
+            <input type="text" id="title" name="title" value="<%= song.title %>" required>
+            
+            <label for="artist">Artist:</label>
+            <input type="text" id="artist" name="artist" value="<%= song.artist %>" required>
+
+            <label for="album">Album:</label>
+            <input type="text" id="album" name="album" value="<%= song.album %>" required>
+
+            <label for="genre">Genre:</label>
+            <input type="text" id="genre" name="genre" value="<%= song.genre %>" required>
+
+            <label for="year">Year:</label>
+            <input type="number" id="year" name="year" min="1" value="<%= song.year %>" required>
+
+            <label for="favorite">Favorite:</label>
+            <select id="favorite" name="favorite">
+                <% if (song.favorite) { %>
+                    <option value="no">No</option>
+                    <option value="yes" selected>Yes</option>
+               <% } else{ %>
+                <option value="no" selected>No</option>
+                <option value="yes">Yes</option>
+
+              <% } %>
+
+            </select>
+
+            <button type="submit">Save changes</button>
+        </form>
+
+        <button type="button" id="deleteBtn" data-id="<%= song._id %>">Delete Song</button>
+
+        <a href="/">Back to songs</a>
+
+        <script>
+            //identify delete button 
+            const deleteBtn = document.getElementById("deleteBtn");
+
+            //when the user clicks the button, it runs
+            deleteBtn.addEventListener("click", async function (){
+                //reading song ID saved in button's data-id
+                const id = deleteBtn.dataset.id;
+
+                //delete request for song sent into the server 
+                const response = await fetch("/songs/" + id, {
+                    method: "DELETE"
+                });
+
+                //if server returns a successful HTTP status:
+                if(response.ok){
+
+                    //go back to home page
+                    window.location.href = "/";
+                }else {
+
+                    //else show an alert if server returns an error status
+                    alert("Couldn't deletethe song");
+                }
+            });
+        </script>
+    </body>
+</html>

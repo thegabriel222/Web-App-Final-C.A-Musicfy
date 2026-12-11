@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang = "en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content = "width=device-width, initial-scale=1.0">
+        <title>Musicfy</title>
+        <link rel="stylesheet" href="/js/css/style.css">
+    </head>
+    <body>
+        <!--@reference: Los Muertos Crew
+        Royalty free image from pexels
+        https://www.pexels.com/photo/a-woman-inside-an-audio-room-7586265/
+        this image does not belong to me-->
+        <img src="/images/banner.jpg" alt="studio" class="banner">
+        <h1>Welcome to Musicfy</h1>
+        <p class="paragraph">Manage your music.</p>
+
+        <nav>
+            <a href="/songs/new">Add a song</a>
+            <a href="/statistics">Statistics</a>
+        </nav>
+
+        <!-- "%" executes JavaScript without showing its code-->
+        <ul>
+            
+            
+            <!--@reference Eugene McLaughlin
+                Week 9 NPM Express and EJS SAP slides 33 and 37
+                Week 12 CRUD Slide 15
+                
+                EJS loop concept-->
+
+
+            
+
+            <% songs.forEach((song) => { %> <!--go through songs --> 
+                <li>
+                    <a href="/songs/<%= song._id %>"><%= song.title %></a>
+                    - <%= song.artist %>
+
+                </li> <!--shows the value on HTML-->
+            <% }); %>
+        </ul>
+    </body>
+</html>
